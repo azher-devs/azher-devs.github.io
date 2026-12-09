@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Al Azher Al Kindi's portfolio showcasing .NET software development skills and projects." />
+    <meta name="description" content="Al Azher Al Kindi's portfolio showcasing full-stack software engineering skills and projects." />
     <meta name="theme-color" content="#fffaf0" />
-    <title>Al Azher Al Kindi | .NET Software Developer</title>
+    <title>Al Azher Al Kindi | Full-Stack Software Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -17,7 +17,7 @@
       <nav class="site-nav" aria-label="Primary navigation" data-i18n-aria="primaryNavigation">
         <a class="wordmark" href="#home">&lt;Azher /&gt;</a>
         <div class="desktop-links">
-          <a href="#about" data-i18n="nav.about">About</a><a href="#skills" data-i18n="nav.skills">Skills</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#contact" data-i18n="nav.contact">Contact</a>
+          <a href="#about" data-i18n="nav.about">About</a><a href="#experience" data-i18n="nav.experience">Experience</a><a href="#skills" data-i18n="nav.skills">Skills</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#contact" data-i18n="nav.contact">Contact</a>
         </div>
         <button id="language-toggle" class="language-toggle" type="button" aria-label="Switch language to Arabic"><span id="language-toggle-label" lang="ar">عربي</span></button>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" data-i18n-aria="menu.open" aria-expanded="false" aria-controls="mobile-menu">
@@ -36,6 +36,7 @@
         <nav class="mobile-menu-links" aria-label="Mobile navigation links" data-i18n-aria="mobileNavigation">
           <a href="#home" data-menu-link aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" /></svg><span data-i18n="nav.home">Home</span></a>
           <a href="#about" data-menu-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2H4Z" /></svg><span data-i18n="nav.about">About</span></a>
+          <a href="#experience" data-menu-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2" /></svg><span data-i18n="nav.experience">Experience</span></a>
           <a href="#skills" data-menu-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5" /></svg><span data-i18n="nav.skills">Skills</span></a>
           <a href="#projects" data-menu-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" /><path d="M3 9h18" /></svg><span data-i18n="nav.projects">Projects</span></a>
           <a href="#contact" data-menu-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7" /></svg><span data-i18n="nav.contact">Contact</span></a>
@@ -51,7 +52,7 @@
         <div class="hero-copy">
           <p class="hero-greeting hero-entrance hero-delay-1" data-i18n="hero.greeting">Hello, I’m</p>
           <h1 id="hero-title" class="hero-entrance hero-delay-2" data-i18n-html="hero.name"><span>Al Azher</span> Al Kindi</h1>
-          <p class="hero-role hero-entrance hero-delay-3" data-i18n-html="hero.role">.NET Software Developer</p>
+          <p class="hero-role hero-entrance hero-delay-3" data-i18n-html="hero.role">Full-Stack Software Engineer</p>
           <p class="hero-summary hero-entrance hero-delay-4" data-i18n="hero.summary">Building practical and reliable applications.</p>
           <div class="hero-actions hero-entrance hero-delay-5">
             <a class="button button-primary" href="#projects"><span data-i18n="hero.projects">View Projects</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
@@ -74,9 +75,32 @@
           </div>
           <div class="about-copy">
             <h2 id="about-title" class="section-title section-title-left" data-i18n="about.title">About Me</h2>
-            <p data-i18n-html="about.body">I enjoy building software that solves <strong>real problems</strong>. What matters to me isn’t writing more code—it’s writing code that stays <strong>simple, reliable, and easy to understand.</strong> I’m currently focused on the <strong>.NET ecosystem,</strong> learning by building projects, making mistakes, and improving with every challenge. Every project I create teaches me something new, and that’s what keeps me moving forward.</p>
+            <div class="about-body" data-i18n-html="about.body"><p>I'm a <strong>Software Engineering graduate</strong> with a strong interest in building modern, reliable, and user-focused software applications.</p><p>My focus is on <strong>Full-Stack Development</strong>, working across both <strong>Backend and Frontend</strong> technologies. I enjoy turning ideas into practical solutions, designing <strong>clean architectures</strong>, building <strong>APIs</strong>, and creating intuitive user interfaces.</p><p>I work with technologies such as <strong>C#</strong>, <strong>ASP.NET Core</strong>, <strong>React</strong>, <strong>JavaScript</strong>, and <strong>SQL Server</strong>. I'm continuously improving my skills through hands-on projects, exploring new technologies, and applying software engineering principles to build <strong>maintainable and scalable applications</strong>.</p><p>I believe good software is not just about making things work, but about building solutions that are clean, reliable, and easy to maintain.</p></div>
           </div>
         </div>
+      </section>
+
+      <section id="experience" class="page-width section-spacing experience-section reveal" aria-labelledby="experience-title">
+        <h2 id="experience-title" class="section-title decorated-title" data-i18n="experience.title">Experience</h2>
+        <p class="section-intro" data-i18n="experience.intro">Practical experience in software development and real-world projects.</p>
+        <article class="experience-card" aria-labelledby="experience-role">
+          <header class="experience-heading">
+            <span class="experience-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2" /></svg></span>
+            <div class="experience-title-group"><h3 id="experience-role" data-i18n="experience.role">Software Engineering Trainee</h3><p class="experience-organization" data-i18n="experience.organization">Sultan Qaboos University (SQU)</p><p class="experience-department" data-i18n="experience.department">Information Systems Center – Web and E-Services Department</p></div>
+            <span class="experience-type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.8 3 8.2 3 12 0v-5M22 9v6"/></svg><span data-i18n="experience.type">Internship</span></span>
+          </header>
+          <div class="experience-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="experience.duration">8 Weeks</span></span></div>
+          <p class="experience-description" data-i18n="experience.description">Contributed to the development of an ITSM Device Registration mobile application designed to simplify employee device registration and management.</p>
+          <div class="experience-details">
+            <div class="experience-contributions"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span data-i18n="experience.contributions">Key Contributions</span></h4>
+              <ul><li data-i18n="experience.contribution.one">Developed mobile application interfaces using Flutter and Dart.</li><li data-i18n="experience.contribution.two">Implemented state management using Riverpod.</li><li data-i18n="experience.contribution.three">Integrated REST APIs using Dio.</li><li data-i18n="experience.contribution.four">Implemented barcode scanning for device identification.</li><li data-i18n="experience.contribution.five">Supported Arabic and English localization.</li><li data-i18n="experience.contribution.six">Worked on application architecture and API integration.</li></ul>
+            </div>
+            <div class="experience-technologies"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg><span data-i18n="experience.technologies">Technologies</span></h4>
+              <ul class="experience-badges"><li>Flutter</li><li>Dart</li><li>Riverpod</li><li>Dio</li><li data-i18n="experience.restApi">REST API</li><li data-i18n="experience.localization">Localization</li></ul>
+            </div>
+          </div>
+          <button class="experience-project-link" type="button" data-related-project="project-two"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7-10 10"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span data-i18n="experience.relatedProject">View Related Project</span><svg class="experience-link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+        </article>
       </section>
 
       <section id="skills" class="page-width section-spacing reveal" aria-labelledby="skills-title">
@@ -87,7 +111,7 @@
           <article class="skill-card"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5" /></svg></span><h3 data-i18n="skills.frameworks">Frameworks &amp; Libraries</h3><ul><li>ASP.NET Core MVC</li><li>Entity Framework Core</li><li>Windows Forms</li><li>React</li><li>Flutter</li></ul></article>
           <article class="skill-card"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9 1.3 9-3" /></svg></span><h3 data-i18n="skills.databases">Databases</h3><ul><li>SQL Server</li></ul></article>
           <article class="skill-card"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h8" /></svg></span><h3 data-i18n="skills.backend">API &amp; Backend</h3><ul><li>RESTful APIs</li></ul></article>
-          <article class="skill-card"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.6 7.4 6.8 9.2M6 9v6" /></svg></span><h3 data-i18n="skills.tools">Tools &amp; Version Control</h3><ul><li>Git</li><li>GitHub</li></ul></article>
+          <article class="skill-card"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.6 7.4 6.8 9.2M6 9v6" /></svg></span><h3 data-i18n="skills.tools">DevOps &amp; Development Tools</h3><ul><li>Git</li><li>GitHub</li><li>Docker</li><li>CI/CD</li><li>GitHub Actions</li></ul></article>
           <article class="skill-card"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2Z"/><path d="m19 14 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Z"/><circle cx="5" cy="18" r="2"/></svg></span><h3 data-i18n="skills.aiTools">AI Development Tools</h3><ul><li>OpenAI Codex</li><li>Cursor</li><li>Google Antigravity</li><li>Claude Code</li><li>OpenCode</li></ul></article>
         </div>
       </section>
@@ -104,12 +128,17 @@
         </div>
         <p id="project-results-status" class="project-results-status" role="status" aria-live="polite"></p>
         <div class="projects-grid" id="project-list">
+          <article class="project-card" data-project-id="project-five" aria-haspopup="dialog" aria-controls="project-modal" tabindex="0" aria-label="Open details for Online Bookstore" data-i18n-aria="project.card.five">
+            <img class="project-image" src="./assets/images/online-bookstore-dashboard.jpg" alt="Online bookstore catalog, shopping cart, and admin dashboard illustration" data-i18n-alt="project.image.five" width="768" height="432" loading="lazy" decoding="async" />
+            <h3 data-i18n="project.five.title">Online Bookstore</h3><p data-i18n="project.five.card">An online bookstore built with ASP.NET Core MVC, featuring book browsing, search and category filtering, a session-based shopping cart, guest checkout, order tracking, and an admin dashboard for managing books, categories, and orders.</p>
+            <div class="project-actions"><a class="project-button project-button-primary" href="https://github.com/azher-devs/OnlineBookstore" target="_blank" rel="noreferrer" aria-label="GitHub repository" title="Visit GitHub repository" data-i18n-aria="project.githubRepository" data-i18n-title="project.githubRepositoryTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.75-1.31-3.75-1.31-.5-1.28-1.25-1.62-1.25-1.62-1-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.43-2.21 1.15-2.99-.12-.28-.5-1.42.1-2.95 0 0 .93-.3 3.08 1.14a10.72 10.72 0 0 1 5.6 0c2.14-1.44 3.07-1.14 3.07-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.62 5.23-5.12 5.51.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z" /></svg>GitHub</a><button class="project-button project-button-details" type="button" data-project-details data-i18n="projects.viewDetails">View Details</button></div>
+          </article>
           <article class="project-card" data-project-id="project-one" aria-haspopup="dialog" aria-controls="project-modal" tabindex="0" aria-label="Open details for Student Management System" data-i18n-aria="project.card.one">
             <img class="project-image" src="./assets/images/student-management-system-dashboard-card.webp" alt="Student Management System dashboard screenshot" data-i18n-alt="project.image.one" width="768" height="432" loading="lazy" decoding="async" />
             <h3 data-i18n="project.one.title">Student Management System</h3><p data-i18n="project.one.card">A Windows desktop application for managing student records, course grades, and average grades, with local Excel data storage.</p>
             <div class="project-actions"><a class="project-button project-button-primary" href="https://github.com/azher-devs/Student-Management-System" target="_blank" rel="noreferrer" aria-label="GitHub" title="Visit GitHub profile" data-i18n-aria="social.github" data-i18n-title="social.githubTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.75-1.31-3.75-1.31-.5-1.28-1.25-1.62-1.25-1.62-1-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.43-2.21 1.15-2.99-.12-.28-.5-1.42.1-2.95 0 0 .93-.3 3.08 1.14a10.72 10.72 0 0 1 5.6 0c2.14-1.44 3.07-1.14 3.07-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.62 5.23-5.12 5.51.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z" /></svg>GitHub</a><button class="project-button project-button-details" type="button" data-project-details data-i18n="projects.viewDetails">View Details</button></div>
           </article>
-          <article class="project-card" data-project-id="project-two" aria-haspopup="dialog" aria-controls="project-modal" tabindex="0" aria-label="Open details for ITSM Device Registration System" data-i18n-aria="project.card.two">
+          <article class="project-card" id="itsm-project" data-project-id="project-two" aria-haspopup="dialog" aria-controls="project-modal" tabindex="0" aria-label="Open details for ITSM Device Registration System" data-i18n-aria="project.card.two">
             <img class="project-image" src="./assets/images/itsm-device-registration-showcase-card.webp" alt="ITSM Device Registration System mobile app screens" data-i18n-alt="project.image.two" width="768" height="432" loading="lazy" decoding="async" />
             <h3 data-i18n="project.two.title">ITSM Device Registration System</h3><p data-i18n="project.two.card">A Flutter mobile application for registering employee devices, verifying assignments, scanning barcodes, and managing device assignments through a simple workflow.</p>
             <div class="project-actions"><a class="project-button project-button-primary" href="https://github.com/azher-devs/itsm-device-registration-system" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.75-1.31-3.75-1.31-.5-1.28-1.25-1.62-1.25-1.62-1-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.43-2.21 1.15-2.99-.12-.28-.5-1.42.1-2.95 0 0 .93-.3 3.08 1.14a10.72 10.72 0 0 1 5.6 0c2.14-1.44 3.07-1.14 3.07-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.62 5.23-5.12 5.51.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z" /></svg>GitHub</a><button class="project-button project-button-details" type="button" data-project-details data-i18n="projects.viewDetails">View Details</button></div>
@@ -118,21 +147,6 @@
             <img class="project-image" src="./assets/images/habit-tracker-showcase-card.webp" alt="Habit Tracker mobile application showcase" data-i18n-alt="project.image.three" width="768" height="432" loading="lazy" decoding="async" />
             <h3 data-i18n="project.three.title">Habit Tracker</h3><p data-i18n="project.three.card">An offline Flutter app for tracking daily habits and goals, with monthly calendars, detailed statistics, daily notes, and local backup and restore.</p>
             <div class="project-actions"><a class="project-button project-button-primary" href="https://github.com/azher-devs/habit-tracker" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.75-1.31-3.75-1.31-.5-1.28-1.25-1.62-1.25-1.62-1-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.43-2.21 1.15-2.99-.12-.28-.5-1.42.1-2.95 0 0 .93-.3 3.08 1.14a10.72 10.72 0 0 1 5.6 0c2.14-1.44 3.07-1.14 3.07-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.62 5.23-5.12 5.51.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z" /></svg>GitHub</a><button class="project-button project-button-details" type="button" data-project-details data-i18n="projects.viewDetails">View Details</button></div>
-          </article>
-          <article class="project-card" data-project-id="project-four" aria-haspopup="dialog" aria-controls="project-modal" tabindex="0" aria-label="Open details for Project 4" data-i18n-aria="project.card.four">
-            <img class="project-image" src="./assets/images/project-commerce-placeholder.svg" alt="Temporary placeholder illustration for Project 4" data-i18n-alt="project.image.four" width="640" height="360" loading="lazy" decoding="async" />
-            <h3 data-i18n="project.four.title">Project 4</h3><p data-i18n="project.four.card">A sample web application designed to simplify everyday tasks through a clean and user-friendly interface.</p>
-            <div class="project-actions"><a class="project-button project-button-primary" href="https://github.com/REPLACE_WITH_PROJECT_4_REPOSITORY" target="_blank" rel="noreferrer" data-i18n="projects.placeholderLink" data-i18n-title="projects.placeholderLink">GitHub link placeholder</a><button class="project-button project-button-details" type="button" data-project-details data-i18n="projects.viewDetails">View Details</button></div>
-          </article>
-          <article class="project-card" data-project-id="project-five" aria-haspopup="dialog" aria-controls="project-modal" tabindex="0" aria-label="Open details for Project 5" data-i18n-aria="project.card.five">
-            <img class="project-image" src="./assets/images/project-dashboard-placeholder.svg" alt="Temporary placeholder illustration for Project 5" data-i18n-alt="project.image.five" width="640" height="360" loading="lazy" decoding="async" />
-            <h3 data-i18n="project.five.title">Project 5</h3><p data-i18n="project.five.card">A sample desktop application for organizing information, managing records, and improving productivity.</p>
-            <div class="project-actions"><a class="project-button project-button-primary" href="https://github.com/REPLACE_WITH_PROJECT_5_REPOSITORY" target="_blank" rel="noreferrer" data-i18n="projects.placeholderLink" data-i18n-title="projects.placeholderLink">GitHub link placeholder</a><button class="project-button project-button-details" type="button" data-project-details data-i18n="projects.viewDetails">View Details</button></div>
-          </article>
-          <article class="project-card" data-project-id="project-six" aria-haspopup="dialog" aria-controls="project-modal" tabindex="0" aria-label="Open details for Project 6" data-i18n-aria="project.card.six">
-            <img class="project-image" src="./assets/images/project-mobile-placeholder.svg" alt="Temporary placeholder illustration for Project 6" data-i18n-alt="project.image.six" width="640" height="360" loading="lazy" decoding="async" />
-            <h3 data-i18n="project.six.title">Project 6</h3><p data-i18n="project.six.card">A sample mobile application for tracking activities, viewing progress, and managing personal goals.</p>
-            <div class="project-actions"><a class="project-button project-button-primary" href="https://github.com/REPLACE_WITH_PROJECT_6_REPOSITORY" target="_blank" rel="noreferrer" data-i18n="projects.placeholderLink" data-i18n-title="projects.placeholderLink">GitHub link placeholder</a><button class="project-button project-button-details" type="button" data-project-details data-i18n="projects.viewDetails">View Details</button></div>
           </article>
           <article class="project-card" data-project-id="project-seven" aria-haspopup="dialog" aria-controls="project-modal" tabindex="0" aria-label="Open details for Nizwa Fort Explorer" data-i18n-aria="project.card.seven">
             <img class="project-image" src="./assets/images/nizwa-fort-explorer.png" alt="Nizwa Fort Explorer interface preview" data-i18n-alt="project.image.seven" width="1448" height="1086" loading="lazy" decoding="async" />
@@ -162,11 +176,11 @@
       </section>
     </main>
 
-    <footer class="site-footer"><nav aria-label="Footer navigation" data-i18n-aria="footerNavigation"><a href="#about" data-i18n="nav.about">About</a><a href="#skills" data-i18n="nav.skills">Skills</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#contact" data-i18n="nav.contact">Contact</a></nav><p>© 2027 Al Azher Al Kindi</p></footer>
+    <footer class="site-footer"><nav aria-label="Footer navigation" data-i18n-aria="footerNavigation"><a href="#about" data-i18n="nav.about">About</a><a href="#experience" data-i18n="nav.experience">Experience</a><a href="#skills" data-i18n="nav.skills">Skills</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#contact" data-i18n="nav.contact">Contact</a></nav><p>© 2027 Al Azher Al Kindi</p></footer>
 
     <div id="project-modal" class="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" aria-hidden="true" hidden>
       <div class="modal-panel"><button id="project-modal-close" class="modal-close" type="button" aria-label="Close project details" data-i18n-aria="modal.close">×</button>
-        <img id="project-modal-image" class="modal-image" src="./assets/images/project-dashboard-placeholder.svg" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+        <img id="project-modal-image" class="modal-image" src="./assets/images/student-management-system-dashboard-detail.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" />
         <div class="modal-heading"><p data-i18n="modal.overview">Overview</p><h3 id="project-modal-title" data-i18n="modal.projectTitlePlaceholder">Project title</h3></div>
         <p id="project-modal-description" class="modal-description"></p>
         <div class="modal-details"><div><h4 data-i18n="modal.technologies">Technologies</h4><div id="project-modal-technologies" class="modal-tags"></div></div><div><h4 data-i18n="modal.features">Key Features</h4><ul id="project-modal-features"></ul></div><div id="project-modal-architecture" class="modal-architecture" hidden><h4 data-i18n="modal.architecture">Architecture</h4><ol id="project-modal-layers"></ol></div></div>

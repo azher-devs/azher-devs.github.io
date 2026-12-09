@@ -18,6 +18,7 @@ const projectResultsStatus = document.querySelector("#project-results-status");
 const projectShowMore = document.querySelector("#project-show-more");
 const projectHiddenCount = document.querySelector("#project-hidden-count");
 const projectDetailsButtons = document.querySelectorAll("[data-project-details]");
+const relatedProjectButton = document.querySelector("[data-related-project]");
 const projectModal = document.querySelector("#project-modal");
 const projectModalClose = document.querySelector("#project-modal-close");
 const projectModalImage = document.querySelector("#project-modal-image");
@@ -39,6 +40,33 @@ const pageDescription = document.querySelector('meta[name="description"]');
 const localeCatalog = window.portfolioTranslations;
 const lockedBodyStyles = {};
 const projects = [
+  {
+    id: "project-five",
+    title: "Online Bookstore",
+    titleKey: "project.five.title",
+    description:
+      "An online bookstore built with ASP.NET Core MVC, featuring book browsing, search and category filtering, a session-based shopping cart, guest checkout, order tracking, and an admin dashboard for managing books, categories, and orders.",
+    technologies: ["C#", "ASP.NET Core MVC", "Entity Framework Core", "SQL Server", "Razor Views", "Bootstrap", "HTML", "CSS", "JavaScript", "jQuery", "ASP.NET Core Identity"],
+    categories: ["web-development"],
+    features: [
+      "Browse, search, and filter books by category.",
+      "View book details and manage the shopping cart.",
+      "Place orders as a guest without creating an account.",
+      "Track orders using an order number and tracking code.",
+      "View catalog and order counts in the admin dashboard.",
+      "Add, edit, and delete books and categories.",
+      "Review orders and update their status in the role-protected admin area.",
+      "Use a session-based cart with stock validation during checkout.",
+      "Manage database schema changes with Entity Framework Core migrations.",
+    ],
+    image: "./assets/images/online-bookstore-dashboard.jpg",
+    detailImage: "./assets/images/online-bookstore-dashboard.jpg",
+    imageWidth: 768,
+    imageHeight: 432,
+    imageAltKey: "project.image.five",
+    githubUrl: "https://github.com/azher-devs/OnlineBookstore",
+    youtubeUrl: "",
+  },
   {
     id: "project-one",
     title: "Student Management System",
@@ -121,48 +149,6 @@ const projects = [
     imageAltKey: "project.image.three",
     githubUrl: "https://github.com/azher-devs/habit-tracker",
     youtubeUrl: "https://youtube.com/shorts/Q9aArNgEMTI?si=yFn2S4T1EVMBL-Lm",
-  },
-  {
-    id: "project-four",
-    isVisible: false,
-    title: "Project 4",
-    titleKey: "project.four.title",
-    description: "A sample web application designed to simplify everyday tasks through a clean and user-friendly interface.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    categories: ["web-development"],
-    features: ["Placeholder example: organize everyday tasks.", "Placeholder example: review and update task information.", "Replace these examples with verified project features."],
-    image: "./assets/images/project-commerce-placeholder.svg",
-    imageAltKey: "project.image.four",
-    githubUrl: "https://github.com/REPLACE_WITH_PROJECT_4_REPOSITORY",
-    youtubeUrl: "", // TODO: Add this project's YouTube video URL.
-  },
-  {
-    id: "project-five",
-    isVisible: false,
-    title: "Project 5",
-    titleKey: "project.five.title",
-    description: "A sample desktop application for organizing information, managing records, and improving productivity.",
-    technologies: ["C#", ".NET", "SQL Server"],
-    categories: ["desktop-applications"],
-    features: ["Placeholder example: organize information and records.", "Placeholder example: browse and update stored records.", "Replace these examples with verified project features."],
-    image: "./assets/images/project-dashboard-placeholder.svg",
-    imageAltKey: "project.image.five",
-    githubUrl: "https://github.com/REPLACE_WITH_PROJECT_5_REPOSITORY",
-    youtubeUrl: "", // TODO: Add this project's YouTube video URL.
-  },
-  {
-    id: "project-six",
-    isVisible: false,
-    title: "Project 6",
-    titleKey: "project.six.title",
-    description: "A sample mobile application for tracking activities, viewing progress, and managing personal goals.",
-    technologies: ["Flutter", "Dart", "SQLite"],
-    categories: ["mobile-applications"],
-    features: ["Placeholder example: track personal activities.", "Placeholder example: review progress toward goals.", "Replace these examples with verified project features."],
-    image: "./assets/images/project-mobile-placeholder.svg",
-    imageAltKey: "project.image.six",
-    githubUrl: "https://github.com/REPLACE_WITH_PROJECT_6_REPOSITORY",
-    youtubeUrl: "", // TODO: Add this project's YouTube video URL.
   },
   {
     id: "project-seven",
@@ -672,6 +658,10 @@ projectDetailsButtons.forEach((button) => {
     const projectCard = button.closest("[data-project-id]");
     openProjectModal(projectCard?.dataset.projectId);
   });
+});
+
+relatedProjectButton?.addEventListener("click", () => {
+  openProjectModal(relatedProjectButton.dataset.relatedProject);
 });
 
 projectModal?.addEventListener("click", (event) => {
