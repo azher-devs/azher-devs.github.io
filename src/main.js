@@ -170,6 +170,34 @@ const projects = [
     githubUrl: "https://github.com/azher-devs/nizwa-fort-explorer",
     youtubeUrl: "",
   },
+  {
+    id: "project-six",
+    title: "Weather App",
+    titleKey: "project.six.title",
+    description:
+      "A modern and responsive weather application built with React and Tailwind CSS, providing real-time weather information, city search, hourly forecasts, and a 7-day forecast.",
+    technologies: ["React 19", "Vite 6", "JavaScript (ES6+)", "Tailwind CSS 4", "Lucide React", "Open-Meteo Forecast API", "Open-Meteo Geocoding API", "BigDataCloud Reverse Geocoding API", "Browser Geolocation API", "LocalStorage"],
+    categories: ["web-development"],
+    features: [
+      "Current Weather Information",
+      "Real-Time Weather Data",
+      "City Search with Autocomplete",
+      "24-Hour Weather Forecast",
+      "7-Day Weather Forecast",
+      "Weather Details (Humidity, Wind Speed, Pressure, UV Index)",
+      "Favorite Cities Management",
+      "Geolocation Support",
+      "Celsius / Fahrenheit Conversion",
+      "LocalStorage Persistence",
+      "Responsive Design",
+    ],
+    image: "./assets/images/weather-app.png",
+    imageWidth: 1536,
+    imageHeight: 1024,
+    imageAltKey: "project.image.six",
+    githubUrl: "https://github.com/azher-devs/weather-app",
+    youtubeUrl: "",
+  },
 ];
 let lastFocusedElement = null;
 let lockedScrollY = 0;
