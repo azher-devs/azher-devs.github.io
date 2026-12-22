@@ -5,5 +5,6 @@
   Portfolio.ui?.init?.();
   Portfolio.projects?.init?.();
   Portfolio.i18n?.init?.();
+  Portfolio.theme?.init?.();
   Portfolio.motion?.init?.();
 })();

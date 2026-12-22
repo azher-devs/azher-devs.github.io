@@ -27,11 +27,11 @@
     width: min(100%, 760px);
     max-height: min(92svh, 920px);
     overflow-y: auto;
-    border: 1.5px solid var(--line);
-    border-radius: 22px;
+    border: 1.6px solid var(--line);
+    border-radius: 16px;
     padding: clamp(1.3rem,4vw,2rem);
     background: var(--paper);
-    box-shadow: 0 30px 90px rgba(16,25,35,.28);
+    box-shadow: 6px 6px 0 var(--ink);
     opacity: 0;
     transform: translate3d(0, 26px, 0) scale(0.94);
     transition: opacity 0.26s ease, transform 0.42s var(--ease-out-expo);
@@ -46,8 +46,8 @@
     top: 1rem;
     inset-inline-end: 1rem;
     z-index: 2;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border: 1.5px solid #cbd1d0;
     border-radius: 50%;
     background: var(--paper);
@@ -90,17 +90,21 @@
     font-weight: 700;
   }
   .modal-category-badge[hidden] { display: none; }
-  .modal-heading p, .modal-details h4 { margin: 0; color: #008e89; font-size: .92rem; font-weight: 600; }
-  .modal-heading h3 { margin: .35rem 0 0; font-size: clamp(1.55rem, 2.2vw, 1.85rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
+  .modal-heading p, .modal-details h3 { margin: 0; color: #056b67; font-size: .92rem; font-weight: 600; }
+  .modal-heading h2 { margin: .35rem 0 0; font-size: clamp(1.55rem, 2.2vw, 1.85rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
   .modal-description { margin: 1rem 0; color: var(--muted); line-height: 1.68; }
   .modal-details { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-  .modal-details h4 { color: var(--ink); }
+  .modal-details h3 { color: var(--ink); }
   .modal-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
-  .modal-tags span {
-    border-radius: 999px;
-    padding: .35rem .65rem;
-    background: var(--teal-pale);
-    font-size: .88rem;
+  .modal-tags span,
+  .modal-tags .modal-tag {
+    border-radius: 9999px;
+    padding: 0.28rem 0.78rem;
+    background: #f0fdfa;
+    color: #334155;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
     transition: opacity 0.35s ease calc(120ms + var(--modal-item-i, 0) * 32ms), transform 0.42s var(--ease-spring) calc(120ms + var(--modal-item-i, 0) * 32ms);
   }
   .project-modal:not(.is-open) .modal-tags span {
@@ -108,8 +112,69 @@
     transform: translate3d(0, 8px, 0) scale(0.88);
   }
   .modal-details ul, .modal-details ol { display: grid; gap: .4rem; margin: .75rem 0 0; padding-inline-start: 1.2rem; color: var(--muted); font-size: .94rem; }
-  .modal-details ol { list-style: decimal; }
   .modal-architecture { grid-column: 1 / -1; }
+  .modal-architecture ol {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .arch-layer {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.8rem;
+    padding: 0.72rem 0.95rem;
+    border: 1.4px solid rgba(23, 33, 42, 0.22);
+    border-radius: 11px;
+    background: var(--cream);
+    transition: opacity 0.36s ease calc(140ms + var(--modal-item-i, 0) * 35ms), transform 0.4s var(--ease-out-expo) calc(140ms + var(--modal-item-i, 0) * 35ms);
+  }
+  .arch-layer:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 1.75rem;
+    bottom: -0.7rem;
+    width: 2px;
+    height: 0.7rem;
+    background: var(--teal);
+  }
+  .project-modal:not(.is-open) .arch-layer {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  .arch-layer-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 26px;
+    border: 1.3px solid var(--line);
+    border-radius: 7px;
+    background: var(--teal-pale);
+    color: #056662;
+    font-size: 0.76rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .arch-layer-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+    line-height: 1.5;
+  }
+  .arch-layer-title {
+    color: var(--ink);
+    font-size: 0.93rem;
+    font-weight: 700;
+  }
+  .arch-layer-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
   .modal-feature {
     position: relative;
     padding-inline-start: 1.25rem;

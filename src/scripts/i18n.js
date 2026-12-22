@@ -1,6 +1,8 @@
 (() => {
   const Portfolio = (window.Portfolio = window.Portfolio || {});
   const STORAGE_KEY = "portfolio-language";
+  const AR_CATALOG_SRC = "./src/data/translations.ar.js?v=portfolio-redesign-20261222";
+  const AR_FONT_HREF = "https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&display=swap";
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const pageDescription = document.querySelector('meta[name="description"]');
@@ -12,6 +14,7 @@
   const mainContent = document.querySelector("main");
 
   let langSwitchTimeout = null;
+  let arCatalogPromise = null;
 
   function getCatalog() {
     return window.portfolioTranslations;
@@ -33,16 +36,53 @@
   }
 
   function translate(key) {
-    return getCatalog()?.[currentLanguage]?.strings?.[key] || key;
+    const catalog = getCatalog();
+    return catalog?.[currentLanguage]?.strings?.[key] || catalog?.en?.strings?.[key] || key;
   }
 
   function getLocalizedProject(projectId) {
-    return getCatalog()?.[currentLanguage]?.projects?.[projectId];
+    const catalog = getCatalog();
+    return catalog?.[currentLanguage]?.projects?.[projectId] || catalog?.en?.projects?.[projectId];
   }
 
-  function applyLanguage(language, persist = true) {
+  function ensureArabicFontLoaded() {
+    if (document.getElementById("font-ar-stylesheet")) return;
+    const link = document.createElement("link");
+    link.id = "font-ar-stylesheet";
+    link.rel = "stylesheet";
+    link.media = "print";
+    link.onload = () => {
+      link.media = "all";
+    };
+    link.href = AR_FONT_HREF;
+    document.head.appendChild(link);
+  }
+
+  function loadArabicCatalog() {
+    if (getCatalog()?.ar) return Promise.resolve(true);
+    if (arCatalogPromise) return arCatalogPromise;
+
+    arCatalogPromise = new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = AR_CATALOG_SRC;
+      script.async = true;
+      script.onload = () => resolve(Boolean(getCatalog()?.ar));
+      script.onerror = () => {
+        arCatalogPromise = null;
+        resolve(false);
+      };
+      document.head.appendChild(script);
+    });
+
+    return arCatalogPromise;
+  }
+
+  function commitLanguage(language, persist) {
     const catalog = getCatalog();
-    if (!catalog) return;
+    if (!catalog?.[language]) {
+      delete document.documentElement.dataset.langHydrating;
+      return;
+    }
 
     currentLanguage = language === "ar" ? "ar" : "en";
     const { strings, languageOption } = catalog[currentLanguage];
@@ -95,6 +135,8 @@
     Portfolio.ui?.syncCopyEmailTranslation?.();
     Portfolio.projects?.onLanguageChanged?.();
 
+    delete document.documentElement.dataset.langHydrating;
+
     if (persist) {
       try {
         window.localStorage.setItem(STORAGE_KEY, currentLanguage);
@@ -110,6 +152,22 @@
     }
 
     window.dispatchEvent(new CustomEvent("portfolio:language-changed", { detail: { language: currentLanguage } }));
+  }
+
+  function applyLanguage(language, persist = true) {
+    const nextLang = language === "ar" ? "ar" : "en";
+
+    if (nextLang === "ar") {
+      ensureArabicFontLoaded();
+      if (!getCatalog()?.ar) {
+        loadArabicCatalog().then((loaded) => {
+          commitLanguage(loaded ? "ar" : "en", persist);
+        });
+        return;
+      }
+    }
+
+    commitLanguage(nextLang, persist);
   }
 
   function init() {
