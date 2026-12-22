@@ -55,14 +55,31 @@
       if (!project) return;
 
       const heading = card.querySelector("h3");
-      let badge = card.querySelector(".project-category-badge");
-      if (!badge && heading) {
+      let metaRow = card.querySelector(".project-card-meta");
+      if (!metaRow && heading) {
+        metaRow = document.createElement("div");
+        metaRow.className = "project-card-meta";
+        heading.insertAdjacentElement("beforebegin", metaRow);
+      }
+
+      let badge = metaRow?.querySelector(".project-category-badge");
+      if (!badge && metaRow) {
         badge = document.createElement("span");
         badge.className = "project-category-badge";
-        heading.insertAdjacentElement("beforebegin", badge);
+        metaRow.appendChild(badge);
       }
       if (badge) {
         badge.textContent = getCategoryLabel(project);
+      }
+
+      if (project.featured && metaRow) {
+        let featuredBadge = metaRow.querySelector(".project-featured-badge");
+        if (!featuredBadge) {
+          featuredBadge = document.createElement("span");
+          featuredBadge.className = "project-featured-badge";
+          metaRow.appendChild(featuredBadge);
+        }
+        featuredBadge.textContent = t("projects.featured");
       }
 
       const actions = card.querySelector(".project-actions");
@@ -72,7 +89,7 @@
         techList.className = "project-card-tech";
         techList.setAttribute("dir", "ltr");
 
-        const maxVisible = 3;
+        const maxVisible = 4;
         const visibleTechs = project.technologies.slice(0, maxVisible);
         const overflowCount = project.technologies.length - visibleTechs.length;
 
@@ -280,8 +297,8 @@
     if (!localized) return;
 
     projectModalImage.src = project.detailImage || project.image;
-    projectModalImage.width = project.detailImage ? 1200 : project.imageWidth || 640;
-    projectModalImage.height = project.detailImage ? 675 : project.imageHeight || 360;
+    projectModalImage.width = project.detailImageWidth || project.imageWidth || 768;
+    projectModalImage.height = project.detailImageHeight || project.imageHeight || 432;
     projectModalImage.loading = "eager";
     projectModalImage.alt = project.imageAltKey
       ? t(project.imageAltKey)
@@ -301,6 +318,7 @@
 
     const youtubeUrl = getValidYoutubeUrl(project.youtubeUrl);
     if (youtubeUrl) {
+      projectModalYoutube.hidden = false;
       projectModalYoutube.href = youtubeUrl;
       projectModalYoutube.target = "_blank";
       projectModalYoutube.rel = "noopener noreferrer";
@@ -310,20 +328,19 @@
       projectModalYoutube.title = t("projects.watchYoutube");
       if (projectModalYoutubeLabel) projectModalYoutubeLabel.textContent = t("projects.watchYoutube");
     } else {
+      projectModalYoutube.hidden = true;
       projectModalYoutube.removeAttribute("href");
       projectModalYoutube.removeAttribute("target");
       projectModalYoutube.removeAttribute("rel");
-      projectModalYoutube.setAttribute("aria-disabled", "true");
-      projectModalYoutube.setAttribute("tabindex", "-1");
-      projectModalYoutube.classList.add("project-button-unavailable");
-      projectModalYoutube.title = t("projects.videoComingSoon");
-      if (projectModalYoutubeLabel) projectModalYoutubeLabel.textContent = t("projects.videoComingSoon");
+      projectModalYoutube.removeAttribute("aria-disabled");
+      projectModalYoutube.removeAttribute("tabindex");
+      projectModalYoutube.classList.remove("project-button-unavailable");
     }
 
     projectModalTechnologies.replaceChildren(
       ...project.technologies.map((technology, index) => {
         const tag = document.createElement("span");
-        tag.className = "rounded-full bg-teal-50 px-3 py-1 text-sm font-medium text-slate-700";
+        tag.className = "modal-tag";
         tag.style.setProperty("--modal-item-i", String(index));
         tag.dir = "ltr";
         tag.textContent = technology;
@@ -346,8 +363,34 @@
     projectModalLayers.replaceChildren(
       ...architecture.map((layer, index) => {
         const item = document.createElement("li");
+        item.className = "arch-layer";
         item.style.setProperty("--modal-item-i", String(index));
-        item.textContent = layer;
+
+        const step = document.createElement("span");
+        step.className = "arch-layer-index";
+        step.setAttribute("aria-hidden", "true");
+        step.textContent = String(index + 1).padStart(2, "0");
+
+        const body = document.createElement("div");
+        body.className = "arch-layer-body";
+
+        const separatorMatch = layer.match(/^(.+?)\s*(?:—|:)\s+(.+)$/);
+        if (separatorMatch) {
+          const titleEl = document.createElement("strong");
+          titleEl.className = "arch-layer-title";
+          titleEl.textContent = separatorMatch[1].trim();
+          const descEl = document.createElement("span");
+          descEl.className = "arch-layer-desc";
+          descEl.textContent = separatorMatch[2].trim();
+          body.append(titleEl, descEl);
+        } else {
+          const descEl = document.createElement("span");
+          descEl.className = "arch-layer-desc";
+          descEl.textContent = layer;
+          body.append(descEl);
+        }
+
+        item.append(step, body);
         return item;
       })
     );
@@ -449,13 +492,6 @@
     projectCards.forEach((card) => {
       card.addEventListener("click", (event) => {
         if (event.target.closest("a, button")) return;
-        openModal(card.dataset.projectId);
-      });
-
-      card.addEventListener("keydown", (event) => {
-        if (event.target.closest("a, button")) return;
-        if (event.key !== "Enter" && event.key !== " ") return;
-        event.preventDefault();
         openModal(card.dataset.projectId);
       });
     });

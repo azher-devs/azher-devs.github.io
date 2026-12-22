@@ -12,49 +12,23 @@
     root.classList.add("motion-ready");
 
     // -------------------------------------------------------------------------
-    // 1. Editorial Intro Curtain & Hero Launch Hand-Off
+    // 1. Immediate Hero Launch Hand-Off (zero blocking curtain delay)
     // -------------------------------------------------------------------------
-    const introCurtain = document.querySelector("#intro-curtain");
-
-    function finishIntroImmediately() {
-      root.classList.add("hero-active");
-      if (introCurtain) {
-        introCurtain.classList.add("is-done");
-        introCurtain.hidden = true;
-      }
-    }
-
-    function runIntroChoreography() {
-      if (!introCurtain || isReducedMotion()) {
-        finishIntroImmediately();
-        return;
-      }
-
-      if (window.location.hash && window.location.hash !== "#home") {
-        finishIntroImmediately();
-        return;
-      }
-
-      requestAnimationFrame(() => {
-        introCurtain.classList.add("is-animating");
-      });
-
-      window.setTimeout(() => {
-        introCurtain.classList.add("is-leaving");
+    function activateHero() {
+      if (isReducedMotion()) {
         root.classList.add("hero-active");
-      }, 520);
-
-      window.setTimeout(() => {
-        introCurtain.classList.add("is-done");
-        introCurtain.hidden = true;
-      }, 1150);
+        return;
+      }
+      requestAnimationFrame(() => {
+        root.classList.add("hero-active");
+      });
     }
 
     // -------------------------------------------------------------------------
     // 2. Stagger Indices & About Highlighter Pen Sequencing
     // -------------------------------------------------------------------------
     function applyStaggerIndices() {
-      document.querySelectorAll(".about-body strong").forEach((el, index) => {
+      document.querySelectorAll(".about-intro strong").forEach((el, index) => {
         el.style.setProperty("--hl-index", String(index));
       });
 
@@ -155,6 +129,7 @@
           if (isCurrent) link.setAttribute("aria-current", "true");
           else link.removeAttribute("aria-current");
         });
+        Portfolio.ui?.setActiveMenuLink?.(activeSectionId ? `#${activeSectionId}` : "#home");
       }
 
       const activeLink = hoveredNavLink || desktopNavLinks.find((link) => link.dataset.navSection === activeSectionId);
@@ -195,19 +170,20 @@
     function positionProjectFilterIndicator({ instant = false } = {}) {
       if (!projectFiltersContainer || !projectFilterIndicator) return;
       const selected = projectFiltersContainer.querySelector(".project-filter.is-selected");
-      if (!selected || projectFiltersContainer.offsetParent === null) {
+      const isHidden = window.getComputedStyle(projectFilterIndicator).display === "none";
+      if (!selected || projectFiltersContainer.offsetParent === null || isHidden) {
         projectFilterIndicator.classList.remove("is-ready");
         return;
       }
 
-      const containerRect = projectFiltersContainer.getBoundingClientRect();
-      const btnRect = selected.getBoundingClientRect();
-      const x = btnRect.left - containerRect.left;
-      const y = btnRect.top - containerRect.top;
+      const x = selected.offsetLeft;
+      const y = selected.offsetTop;
+      const width = selected.offsetWidth;
+      const height = selected.offsetHeight;
 
       if (instant) projectFilterIndicator.classList.add("is-instant");
-      projectFilterIndicator.style.width = `${btnRect.width}px`;
-      projectFilterIndicator.style.height = `${btnRect.height}px`;
+      projectFilterIndicator.style.width = `${width}px`;
+      projectFilterIndicator.style.height = `${height}px`;
       projectFilterIndicator.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       projectFilterIndicator.classList.add("is-ready");
 
@@ -330,12 +306,9 @@
     });
 
     // -------------------------------------------------------------------------
-    // 8. 3D Bento Tilt & Paper Spotlight Glare ([data-tilt], [data-spotlight])
+    // 8. Surface Spotlight Glare ([data-spotlight])
     // -------------------------------------------------------------------------
-    document.querySelectorAll("[data-tilt], [data-spotlight]").forEach((surface) => {
-      const hasTilt = surface.hasAttribute("data-tilt");
-      const maxTilt = surface.dataset.tilt === "subtle" ? 3.4 : 5.2;
-
+    document.querySelectorAll("[data-spotlight]").forEach((surface) => {
       surface.addEventListener("pointermove", (event) => {
         if (!hasFinePointer()) return;
         const rect = surface.getBoundingClientRect();
@@ -344,123 +317,11 @@
 
         surface.style.setProperty("--mx", `${((x / rect.width) * 100).toFixed(1)}%`);
         surface.style.setProperty("--my", `${((y / rect.height) * 100).toFixed(1)}%`);
-
-        if (hasTilt) {
-          const rx = ((0.5 - y / rect.height) * maxTilt * 2).toFixed(2);
-          const ry = ((x / rect.width - 0.5) * maxTilt * 2).toFixed(2);
-          surface.style.setProperty("--rx", `${rx}deg`);
-          surface.style.setProperty("--ry", `${ry}deg`);
-          surface.classList.add("is-tilting");
-        }
-      });
-
-      surface.addEventListener("pointerleave", () => {
-        if (hasTilt) {
-          surface.classList.remove("is-tilting");
-          surface.style.setProperty("--rx", "0deg");
-          surface.style.setProperty("--ry", "0deg");
-        }
       });
     });
 
     // -------------------------------------------------------------------------
-    // 9. Bespoke Kinetic Cursor Follower + Ambient Paper Spotlight
-    // -------------------------------------------------------------------------
-    const cursorEl = document.querySelector("#kinetic-cursor");
-    const cursorLabelEl = cursorEl?.querySelector(".kinetic-cursor-label");
-    const ambientSpotlight = document.querySelector(".ambient-spotlight");
-
-    let cursorTargetX = -100;
-    let cursorTargetY = -100;
-    let cursorCurrX = -100;
-    let cursorCurrY = -100;
-    let cursorVisible = false;
-    let cursorRafId = null;
-
-    function getLocalizedViewDetailsLabel() {
-      return Portfolio.i18n?.translate?.("projects.viewDetails") || "View Details";
-    }
-
-    function renderCursorFrame() {
-      cursorCurrX += (cursorTargetX - cursorCurrX) * 0.18;
-      cursorCurrY += (cursorTargetY - cursorCurrY) * 0.18;
-
-      if (cursorEl) {
-        cursorEl.style.transform = `translate3d(${cursorCurrX.toFixed(2)}px, ${cursorCurrY.toFixed(2)}px, 0)`;
-      }
-
-      if (Math.abs(cursorTargetX - cursorCurrX) > 0.25 || Math.abs(cursorTargetY - cursorCurrY) > 0.25) {
-        cursorRafId = requestAnimationFrame(renderCursorFrame);
-      } else {
-        cursorRafId = null;
-      }
-    }
-
-    function updateCursorState(target) {
-      if (!cursorEl || !(target instanceof Element)) return;
-
-      const projectCard = target.closest(".project-card");
-      const insideCardAction = target.closest(".project-card a, .project-card button");
-      const interactiveEl = target.closest("a, button, [role='button']");
-
-      if (projectCard && !insideCardAction) {
-        if (cursorLabelEl) cursorLabelEl.textContent = getLocalizedViewDetailsLabel();
-        cursorEl.classList.add("is-badge");
-        cursorEl.classList.remove("is-interactive");
-      } else if (interactiveEl) {
-        cursorEl.classList.remove("is-badge");
-        cursorEl.classList.add("is-interactive");
-      } else {
-        cursorEl.classList.remove("is-badge", "is-interactive");
-      }
-    }
-
-    window.addEventListener(
-      "pointermove",
-      (event) => {
-        if (!hasFinePointer()) return;
-
-        cursorTargetX = event.clientX;
-        cursorTargetY = event.clientY;
-
-        if (ambientSpotlight) {
-          ambientSpotlight.style.setProperty("--spot-x", `${event.clientX}px`);
-          ambientSpotlight.style.setProperty("--spot-y", `${event.clientY}px`);
-          ambientSpotlight.classList.add("is-active");
-        }
-
-        if (!cursorVisible && cursorEl) {
-          cursorCurrX = cursorTargetX;
-          cursorCurrY = cursorTargetY;
-          cursorVisible = true;
-          cursorEl.classList.add("is-visible");
-        }
-
-        updateCursorState(event.target);
-
-        if (cursorRafId === null && cursorEl) {
-          cursorRafId = requestAnimationFrame(renderCursorFrame);
-        }
-      },
-      { passive: true }
-    );
-
-    window.addEventListener("pointerdown", () => {
-      if (cursorEl && hasFinePointer()) cursorEl.classList.add("is-pressed");
-    });
-
-    window.addEventListener("pointerup", () => {
-      cursorEl?.classList.remove("is-pressed");
-    });
-
-    document.addEventListener("pointerleave", () => {
-      cursorVisible = false;
-      cursorEl?.classList.remove("is-visible", "is-badge", "is-interactive", "is-pressed");
-      ambientSpotlight?.classList.remove("is-active");
-    });
-
-    // -------------------------------------------------------------------------
-    // 10. Copy-Email Celebration Sparks
+    // 9. Copy-Email Celebration Sparks
     // -------------------------------------------------------------------------
     function spawnCopySparks(originEl) {
       if (!originEl || isReducedMotion()) return;
@@ -521,15 +382,13 @@
 
     reducedMotionQuery.addEventListener("change", () => {
       if (isReducedMotion()) {
-        finishIntroImmediately();
-        cursorEl?.classList.remove("is-visible", "is-badge", "is-interactive");
-        ambientSpotlight?.classList.remove("is-active");
+        root.classList.add("hero-active");
       }
       syncDynamicIndicators({ instant: true });
     });
 
     applyStaggerIndices();
-    runIntroChoreography();
+    activateHero();
     syncDynamicIndicators({ instant: true });
 
     if (document.fonts?.ready) {

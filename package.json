@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i ./src/styles/main.css -o ./dist/output.css --minify",
+    "build": "npm run build:css && npm run build:js",
     "build:css": "tailwindcss -i ./src/styles/main.css -o ./dist/output.css --minify",
+    "build:js": "node ./scripts/build-js.mjs",
     "watch:css": "tailwindcss -i ./src/styles/main.css -o ./dist/output.css --watch"
   },
   "devDependencies": {

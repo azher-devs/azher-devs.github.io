@@ -1,0 +1,1064 @@
+/* ============================================================================
+   Dark Mode Theme System — Neo-Brutalist Minimalism
+   Centralized dark tokens & scoped dark-theme surface styling.
+   Light Mode defaults remain completely untouched in base/layout/sections/modal.
+   ============================================================================ */
+
+@layer base {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Core Canvas & Surface Hierarchy (Deep Neutral Charcoal — never pure black) */
+    --cream: #111315;
+    --paper: #181b1f;
+    --dark-surface-subtle: #14171a;
+    --dark-surface-card: rgba(24, 27, 31, 0.9);
+    --dark-surface-elevated: #20242a;
+    --dark-surface-hover: #262b33;
+    --dark-surface-media: #121519;
+
+    /* Typography Hierarchy */
+    --ink: #f3f4f6;
+    --dark-text-secondary: #cbd5e1;
+    --muted: #94a0ad;
+    --dark-text-on-accent: #0b1418;
+
+    /* Brand Turquoise / Teal Accent System */
+    --teal: #14d4ca;
+    --dark-teal-bright: #3ce6dc;
+    --dark-teal-soft: #7ff3eb;
+    --teal-pale: rgba(20, 212, 202, 0.14);
+    --dark-teal-tint-strong: rgba(20, 212, 202, 0.22);
+    --dark-teal-border: rgba(20, 212, 202, 0.36);
+
+    /* Borders & Architectural Neo-Brutalist Shadows */
+    --line: #2f3742;
+    --dark-border-strong: #404b59;
+    --dark-divider: #29303a;
+    --dark-shadow-brutal: #0d6b66;
+    --dark-shadow-brutal-strong: #149992;
+    --dark-shadow-deep: rgba(0, 0, 0, 0.56);
+  }
+}
+
+@layer components {
+  /* -------------------------------------------------------------------------
+     Smooth Color Transition Layer (Graceful Fallback & System Theme Sync)
+  ------------------------------------------------------------------------- */
+  html.theme-transitioning body,
+  html.theme-transitioning .site-header,
+  html.theme-transitioning .site-footer,
+  html.theme-transitioning .footer-credit,
+  html.theme-transitioning .mobile-menu,
+  html.theme-transitioning .mobile-menu-header,
+  html.theme-transitioning .mobile-menu-links a,
+  html.theme-transitioning .drawer-language,
+  html.theme-transitioning .drawer-language button,
+  html.theme-transitioning .theme-toggle,
+  html.theme-transitioning .language-toggle,
+  html.theme-transitioning .menu-toggle,
+  html.theme-transitioning .desktop-links a,
+  html.theme-transitioning .nav-indicator,
+  html.theme-transitioning .nav-indicator::after,
+  html.theme-transitioning .hero-band,
+  html.theme-transitioning .hero-greeting,
+  html.theme-transitioning .hero h1,
+  html.theme-transitioning .hero-role,
+  html.theme-transitioning .hero-role-accent,
+  html.theme-transitioning .hero-summary,
+  html.theme-transitioning .hero-portrait-frame,
+  html.theme-transitioning .hero-geo-square,
+  html.theme-transitioning .section-title,
+  html.theme-transitioning .section-intro,
+  html.theme-transitioning .section-kicker,
+  html.theme-transitioning .button,
+  html.theme-transitioning .social-links a,
+  html.theme-transitioning .about-card,
+  html.theme-transitioning .about-pill,
+  html.theme-transitioning .about-heading,
+  html.theme-transitioning .about-intro,
+  html.theme-transitioning .about-intro strong,
+  html.theme-transitioning .about-info-card,
+  html.theme-transitioning .about-info-icon,
+  html.theme-transitioning .about-info-card h3,
+  html.theme-transitioning .about-info-card p,
+  html.theme-transitioning .about-tech-tile,
+  html.theme-transitioning .about-tech-more,
+  html.theme-transitioning .experience-card,
+  html.theme-transitioning .experience-rail-node,
+  html.theme-transitioning .experience-icon,
+  html.theme-transitioning .experience-type,
+  html.theme-transitioning .experience-duration,
+  html.theme-transitioning .experience-title-group h3,
+  html.theme-transitioning .experience-organization,
+  html.theme-transitioning .experience-department,
+  html.theme-transitioning .experience-description,
+  html.theme-transitioning .experience-contributions li,
+  html.theme-transitioning .experience-technologies,
+  html.theme-transitioning .experience-badges li,
+  html.theme-transitioning .experience-project-link,
+  html.theme-transitioning .skill-card,
+  html.theme-transitioning .skill-icon,
+  html.theme-transitioning .skill-count,
+  html.theme-transitioning .skill-card h3,
+  html.theme-transitioning .skill-card li,
+  html.theme-transitioning .project-filter,
+  html.theme-transitioning .project-filter-indicator,
+  html.theme-transitioning .project-card,
+  html.theme-transitioning .project-media,
+  html.theme-transitioning .project-category-badge,
+  html.theme-transitioning .project-featured-badge,
+  html.theme-transitioning .project-card h3,
+  html.theme-transitioning .project-card > p,
+  html.theme-transitioning .project-card-tech li,
+  html.theme-transitioning .project-button,
+  html.theme-transitioning .project-empty-state,
+  html.theme-transitioning .project-show-more,
+  html.theme-transitioning .contact-subtitle,
+  html.theme-transitioning .contact-bar,
+  html.theme-transitioning .email-icon,
+  html.theme-transitioning .email-address,
+  html.theme-transitioning .copy-email-button,
+  html.theme-transitioning .contact-social,
+  html.theme-transitioning .modal-panel,
+  html.theme-transitioning .modal-close,
+  html.theme-transitioning .modal-image,
+  html.theme-transitioning .modal-tags .modal-tag,
+  html.theme-transitioning .arch-layer,
+  html.theme-transitioning .arch-layer-index,
+  html.theme-transitioning .back-to-top-core,
+  html.theme-transitioning svg {
+    transition:
+      background-color 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+      fill 0.42s ease,
+      stroke 0.42s ease !important;
+  }
+  /* Keep icon morph crisp & smooth during theme-transitioning */
+  html.theme-transitioning .theme-icon-stage .theme-icon {
+    transition:
+      opacity 0.38s ease,
+      transform 0.52s cubic-bezier(0.34, 1.35, 0.64, 1),
+      stroke 0.42s ease !important;
+  }
+
+  /* Prevent mid-transition color snapshots during View Transition capture */
+  html.theme-vt-active,
+  html.theme-vt-active *,
+  html.theme-vt-active *::before,
+  html.theme-vt-active *::after {
+    transition: none !important;
+  }
+
+  /* -------------------------------------------------------------------------
+     Theme Toggle Icon State (Dark Mode shows Sun icon)
+  ------------------------------------------------------------------------- */
+  html[data-theme="dark"] .theme-toggle {
+    border-color: var(--dark-border-strong);
+    background: var(--dark-surface-elevated);
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .theme-toggle:hover {
+    border-color: var(--teal);
+    background: var(--teal-pale);
+    color: var(--dark-teal-bright);
+    box-shadow: 2.5px 2.5px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .theme-toggle:active {
+    box-shadow: 1px 1px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .theme-icon-stage .theme-icon-moon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.45);
+  }
+  html[data-theme="dark"] .theme-icon-stage .theme-icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+
+  /* -------------------------------------------------------------------------
+     Selection, Skip Link, Intro Curtain, Ambient Canvas & Kinetic Cursor
+  ------------------------------------------------------------------------- */
+  html[data-theme="dark"] ::selection {
+    background: rgba(20, 212, 202, 0.28);
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .skip-link {
+    border-color: var(--teal);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 4px 4px 0 var(--dark-shadow-brutal);
+  }
+
+  html[data-theme="dark"] .ambient-grid {
+    background-image: radial-gradient(rgba(243, 244, 246, 0.07) 1px, transparent 1px);
+    opacity: 0.45;
+  }
+
+  /* -------------------------------------------------------------------------
+     Navigation Bar & Mobile Drawer
+  ------------------------------------------------------------------------- */
+  html[data-theme="dark"] .site-header {
+    background: transparent;
+    border-bottom-color: transparent;
+  }
+  html[data-theme="dark"] .site-header.is-scrolled {
+    background: rgba(17, 19, 21, 0.94);
+    border-bottom-color: var(--dark-divider);
+    box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.78);
+  }
+  html[data-theme="dark"] .nav-indicator {
+    background: transparent;
+    border: 0;
+  }
+  html[data-theme="dark"] .nav-indicator::after {
+    background: #24e8dc;
+    box-shadow: 0 0 12px rgba(36, 232, 220, 0.65);
+  }
+  html[data-theme="dark"] .desktop-links a {
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .desktop-links a.is-active,
+  html[data-theme="dark"] .desktop-links a:hover {
+    color: #f4f7fa;
+  }
+  html[data-theme="dark"] .language-toggle {
+    border-inline-start-color: var(--dark-divider);
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .language-toggle:hover {
+    color: var(--dark-teal-bright);
+  }
+
+  /* -------------------------------------------------------------------------
+     Hero Section & Profile Stage
+  ------------------------------------------------------------------------- */
+  html[data-theme="dark"] .hero-band {
+    --hero-bg:
+      radial-gradient(58% 68% at 70% 48%, rgba(16, 178, 170, 0.11), transparent 68%),
+      radial-gradient(42% 52% at 10% 14%, rgba(20, 212, 202, 0.08), transparent 64%),
+      linear-gradient(180deg, #0a1219 0%, #0d151e 66%, var(--cream) 96%, var(--cream) 100%);
+    --hero-accent: #24e8dc;
+    --hero-accent-text: #24e8dc;
+    --hero-arc-color: #24e8dc;
+    --hero-ring-color: rgba(46, 238, 226, 0.85);
+    --hero-geo-stroke: rgba(36, 232, 220, 0.82);
+    --hero-wave-fill-start: rgba(20, 212, 202, 0.16);
+    --hero-wave-fill-mid: rgba(14, 165, 160, 0.07);
+    --hero-wave-fill-end: rgba(10, 18, 25, 0);
+    --hero-wave-stroke: #26eadc;
+    --hero-portrait-shadow: 0 22px 46px -12px rgba(0, 0, 0, 0.64), 0 0 28px -6px rgba(24, 224, 212, 0.34);
+  }
+  html[data-theme="dark"] .hero-wave-line {
+    filter: drop-shadow(0 0 8px rgba(36, 232, 220, 0.36));
+  }
+  html[data-theme="dark"] .hero-greeting {
+    color: #b8c4d0;
+  }
+  html[data-theme="dark"] .hero h1,
+  html[data-theme="dark"] .hero-role {
+    color: #f4f7fa;
+  }
+  html[data-theme="dark"] .hero h1 span::after {
+    background: linear-gradient(90deg, #24e8dc, #5cf4ea 68%, rgba(36, 232, 220, 0.45));
+    box-shadow: 0 0 12px rgba(36, 232, 220, 0.34);
+  }
+  html[data-theme="dark"] .hero-summary {
+    color: #a8b6c4;
+  }
+  html[data-theme="dark"] .hero-summary::before {
+    box-shadow: 0 0 10px rgba(36, 232, 220, 0.38);
+  }
+
+  html[data-theme="dark"] .button-primary {
+    border-color: rgba(46, 236, 224, 0.45);
+    background: linear-gradient(110deg, #27eadc, #12d4c8);
+    color: #07141b;
+    box-shadow: 0 8px 24px -6px rgba(20, 212, 202, 0.42), 0 2.5px 0 rgba(10, 122, 117, 0.72);
+  }
+  html[data-theme="dark"] .button-primary::before {
+    background: linear-gradient(108deg, transparent 22%, rgba(255, 255, 255, 0.38) 48%, transparent 72%);
+  }
+  html[data-theme="dark"] .button-primary:hover {
+    box-shadow: 0 12px 28px -6px rgba(36, 232, 220, 0.54), 0 4px 0 #0d948d;
+  }
+  html[data-theme="dark"] .button-primary:active {
+    box-shadow: 0 4px 14px -4px rgba(20, 212, 202, 0.35), 0 2px 0 #0a7a75;
+  }
+
+  html[data-theme="dark"] .button-outline {
+    border-color: rgba(36, 232, 220, 0.55);
+    background: rgba(14, 24, 34, 0.65);
+    color: #f1f5f9;
+  }
+  html[data-theme="dark"] .button-outline::before {
+    background: rgba(20, 212, 202, 0.14);
+  }
+  html[data-theme="dark"] .button-outline:hover {
+    border-color: #24e8dc;
+    box-shadow: 0 10px 24px -10px rgba(36, 232, 220, 0.36);
+  }
+
+  html[data-theme="dark"] .social-links a {
+    border-color: rgba(36, 232, 220, 0.48);
+    background: rgba(14, 24, 34, 0.65);
+    color: #f1f5f9;
+  }
+  html[data-theme="dark"] .social-links a:hover {
+    border-color: #24e8dc;
+    background: #1fe2d6;
+    color: #07141b;
+    box-shadow: 0 10px 24px -8px rgba(36, 232, 220, 0.5);
+  }
+
+  html[data-theme="dark"] .hero-arc-stroke {
+    filter: drop-shadow(0 0 6px rgba(36, 232, 220, 0.42));
+  }
+  html[data-theme="dark"] .hero-dot-cluster {
+    opacity: 0.88;
+  }
+
+  /* -------------------------------------------------------------------------
+     Shared Section Titles, Intros & Surface Spotlights
+  ------------------------------------------------------------------------- */
+  html[data-theme="dark"] .section-title {
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .section-intro {
+    color: var(--muted);
+  }
+  html[data-theme="dark"] .section-kicker {
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] [data-spotlight]::after {
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(20, 212, 202, 0.085), rgba(20, 212, 202, 0.02) 45%, transparent 72%);
+  }
+
+  /* -------------------------------------------------------------------------
+     About Section
+  ------------------------------------------------------------------------- */
+  html[data-theme="dark"] .about-card {
+    border-color: var(--dark-border-strong);
+    background: var(--paper);
+    box-shadow: 3px 3px 0 #090b0d, 7px 7px 0 var(--dark-shadow-brutal);
+  }
+
+  html[data-theme="dark"] .about-pill {
+    border-color: #3ee5da;
+    background: #22d7cc;
+    box-shadow: 2.5px 2.5px 0 var(--dark-shadow-brutal);
+    color: var(--dark-text-on-accent);
+  }
+  html[data-theme="dark"] .about-heading {
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .about-heading-sparks {
+    stroke: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .about-intro {
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .about-intro strong {
+    color: var(--dark-teal-soft);
+    background-image: linear-gradient(104deg, rgba(20, 212, 202, 0.18), rgba(20, 212, 202, 0.28));
+  }
+  html[data-theme="dark"] .about-info-card {
+    border-color: var(--dark-border-strong);
+    background: var(--dark-surface-elevated);
+    box-shadow: 3.5px 3.5px 0 var(--dark-shadow-brutal);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-theme="dark"] .about-info-card:hover {
+      border-color: var(--teal);
+      box-shadow: 5px 5px 0 var(--dark-shadow-brutal-strong);
+    }
+  }
+  html[data-theme="dark"] .about-info-icon {
+    border: 1px solid var(--dark-teal-border);
+    background: var(--teal-pale);
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .about-info-card h3 {
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .about-info-card p {
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .about-info-meta {
+    color: var(--muted);
+  }
+  html[data-theme="dark"] .about-tech-tile {
+    border-color: var(--dark-border-strong);
+    background: var(--dark-surface-elevated);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-theme="dark"] .about-tech-tile:hover {
+      border-color: var(--teal);
+      box-shadow: 3px 3px 0 var(--dark-shadow-brutal);
+    }
+  }
+  html[data-theme="dark"] .about-tech-divider {
+    background: var(--dark-divider);
+  }
+  html[data-theme="dark"] .about-tech-more {
+    color: var(--dark-text-secondary);
+  }
+
+  /* -------------------------------------------------------------------------
+     Experience Section
+  ------------------------------------------------------------------------- */
+  html[data-theme="dark"] .experience-card {
+    border-color: var(--dark-border-strong);
+    background: var(--paper);
+    box-shadow: 2.5px 2.5px 0 #090b0d, 7px 7px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .experience-card:hover {
+    border-color: var(--dark-teal-border);
+    box-shadow: 3px 3px 0 #090b0d, 9px 9px 0 var(--dark-shadow-brutal-strong);
+  }
+  html[data-theme="dark"] .experience-rail-node {
+    background: var(--teal);
+    border-color: var(--dark-teal-soft);
+    box-shadow: 0 0 0 3px var(--paper);
+  }
+  html[data-theme="dark"] .experience-rail-line {
+    background: linear-gradient(180deg, rgba(20, 212, 202, 0.72), rgba(20, 212, 202, 0.35));
+  }
+  html[data-theme="dark"] .experience-icon {
+    border: 1.4px solid var(--dark-teal-border);
+    background: var(--teal-pale);
+  }
+  html[data-theme="dark"] .experience-icon svg {
+    stroke: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .experience-card:hover .experience-icon {
+    background: var(--dark-teal-tint-strong);
+  }
+  html[data-theme="dark"] .experience-title-group h3 {
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .experience-organization {
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .experience-department {
+    color: var(--muted);
+  }
+  html[data-theme="dark"] .experience-type {
+    border: 1px solid var(--dark-teal-border);
+    background: var(--teal-pale);
+    color: var(--dark-teal-soft);
+  }
+  html[data-theme="dark"] .experience-card:hover .experience-type {
+    box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.7);
+  }
+  html[data-theme="dark"] .experience-type svg,
+  html[data-theme="dark"] .experience-duration svg,
+  html[data-theme="dark"] .experience-details h4 svg {
+    stroke: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .experience-duration,
+  html[data-theme="dark"] .experience-description,
+  html[data-theme="dark"] .experience-contributions li {
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .experience-details h4 {
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .experience-check {
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .experience-check rect {
+    fill: rgba(20, 212, 202, 0.14);
+  }
+  html[data-theme="dark"] .experience-technologies {
+    border-color: var(--dark-divider);
+  }
+  html[data-theme="dark"] .experience-badges li {
+    border-color: var(--line);
+    background: var(--dark-surface-elevated);
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .experience-badges li:hover {
+    border-color: var(--teal);
+    background: var(--teal-pale);
+    color: var(--dark-teal-soft);
+    box-shadow: 0 8px 16px -12px rgba(0, 0, 0, 0.7);
+  }
+  html[data-theme="dark"] .tech-tag-icon-riverpod { color: #38e5f5; }
+  html[data-theme="dark"] .tech-tag-icon-dio { color: #818cf8; }
+  html[data-theme="dark"] .experience-project-link {
+    border-color: var(--dark-teal-border);
+    background: linear-gradient(100deg, rgba(20, 212, 202, 0.16), rgba(20, 212, 202, 0.25));
+    color: var(--ink);
+    box-shadow: 3.5px 3.5px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .experience-project-link::before {
+    background: linear-gradient(108deg, transparent 25%, rgba(255, 255, 255, 0.12) 50%, transparent 75%);
+  }
+  html[data-theme="dark"] .experience-project-link:hover {
+    border-color: var(--teal);
+    background: linear-gradient(100deg, rgba(20, 212, 202, 0.22), rgba(20, 212, 202, 0.32));
+    color: var(--ink);
+    box-shadow: 5px 5px 0 var(--dark-shadow-brutal-strong);
+  }
+  html[data-theme="dark"] .experience-project-link:active {
+    box-shadow: 2px 2px 0 var(--dark-shadow-brutal);
+  }
+
+  /* -------------------------------------------------------------------------
+     Skills Section
+  ------------------------------------------------------------------------- */
+  html[data-theme="dark"] .skill-card {
+    border-color: var(--line);
+    background: var(--paper);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.48);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-theme="dark"] .skill-card:hover {
+      border-color: var(--teal);
+      box-shadow: 5px 5px 0 var(--dark-shadow-brutal);
+    }
+  }
+  html[data-theme="dark"] .skill-count {
+    border-color: var(--dark-teal-border);
+    background: var(--teal-pale);
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .skill-icon {
+    border-color: var(--dark-teal-border);
+    background: var(--teal-pale);
+  }
+  html[data-theme="dark"] .skill-icon svg {
+    stroke: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .skill-card:hover .skill-icon {
+    border-color: var(--teal);
+    background: var(--teal);
+    box-shadow: 3px 3px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .skill-card:hover .skill-icon svg {
+    stroke: var(--dark-text-on-accent);
+  }
+  html[data-theme="dark"] .skill-card h3 {
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .skill-card li {
+    border-color: var(--line);
+    background: var(--dark-surface-elevated);
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .skill-card li:hover {
+    border-color: var(--teal);
+    background: var(--teal-pale);
+    color: var(--dark-teal-soft);
+  }
+
+  /* -------------------------------------------------------------------------
+     Projects Section — Filters, Cards, Empty State & Mobile Pagination
+  ------------------------------------------------------------------------- */
+  html[data-theme="dark"] .project-filter-indicator {
+    border-color: var(--teal);
+    background: var(--dark-teal-tint-strong);
+    box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.72);
+  }
+  html[data-theme="dark"] .project-filter {
+    border-color: var(--line);
+    background: var(--paper);
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .project-filter-count {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  html[data-theme="dark"] .project-filter:hover {
+    border-color: var(--teal);
+    background: var(--dark-surface-elevated);
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .project-filter.is-selected {
+    border-color: var(--teal);
+    background: var(--dark-teal-tint-strong);
+    color: var(--dark-teal-soft);
+  }
+  html[data-theme="dark"] .project-filter.is-selected .project-filter-count {
+    background: rgba(20, 212, 202, 0.24);
+  }
+  html[data-theme="dark"] .project-filters:has(.project-filter-indicator.is-ready) .project-filter.is-selected {
+    background: transparent;
+    border-color: transparent;
+  }
+  html[data-theme="dark"] .project-results-status {
+    color: var(--muted);
+  }
+  html[data-theme="dark"] .project-results-status.is-empty {
+    color: var(--dark-teal-bright);
+  }
+
+  html[data-theme="dark"] .project-card {
+    border-color: var(--line);
+    background: var(--paper);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.48);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-theme="dark"] .project-card:hover {
+      border-color: var(--teal);
+      box-shadow: 6px 6px 0 var(--dark-shadow-brutal);
+    }
+  }
+  html[data-theme="dark"] .project-media {
+    background: radial-gradient(circle at 50% 45%, #232830 0%, var(--dark-surface-media) 100%);
+    border: 1.5px solid var(--dark-border-strong);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  }
+  html[data-theme="dark"] .project-image {
+    background: transparent;
+    filter: brightness(0.92) contrast(1.04);
+  }
+  html[data-theme="dark"] .project-media::after {
+    background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.14) 50%, transparent 72%);
+  }
+  html[data-theme="dark"] .project-category-badge {
+    border-color: var(--dark-teal-border);
+    background: var(--teal-pale);
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .project-featured-badge {
+    border-color: #3ee5da;
+    background: #22d7cc;
+    color: var(--dark-text-on-accent);
+  }
+  html[data-theme="dark"] .project-card h3 {
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .project-card:hover h3 {
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .project-card > p {
+    color: var(--muted);
+  }
+  html[data-theme="dark"] .project-card-tech li {
+    border-color: var(--line);
+    background: var(--dark-surface-elevated);
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .project-card-tech li.project-card-tech-more {
+    border-color: var(--dark-teal-border);
+    background: var(--teal-pale);
+    color: var(--dark-teal-bright);
+  }
+
+  html[data-theme="dark"] .project-button {
+    border-color: var(--dark-border-strong);
+    background: var(--dark-surface-elevated);
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .project-button[href]:hover,
+  html[data-theme="dark"] .project-button[type="button"]:hover {
+    border-color: var(--teal);
+    box-shadow: 3px 3px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .project-button:active {
+    box-shadow: 1px 1px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .project-button-primary {
+    border-color: #3ee5da;
+    background: #22d7cc;
+    color: var(--dark-text-on-accent);
+  }
+  html[data-theme="dark"] .project-button-primary:hover {
+    background: #3be4da;
+    border-color: #5ef0e6;
+    color: var(--dark-text-on-accent);
+  }
+  html[data-theme="dark"] .project-button-details:hover {
+    background: var(--teal-pale);
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .project-button-unavailable {
+    border-color: #3d4654;
+    background: #1a1e24;
+    color: #7c8896;
+  }
+
+  html[data-theme="dark"] .project-empty-state {
+    border-color: var(--dark-border-strong);
+    background: var(--paper);
+  }
+  html[data-theme="dark"] .project-empty-icon {
+    border-color: var(--teal);
+    background: var(--teal-pale);
+    box-shadow: 3px 3px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .project-empty-icon svg {
+    stroke: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .project-empty-state h3 {
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .project-empty-state p {
+    color: var(--muted);
+  }
+  html[data-theme="dark"] .project-show-more {
+    border-color: #3ee5da;
+    background: #22d7cc;
+    color: var(--dark-text-on-accent);
+    box-shadow: 0 5px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .project-show-more:hover {
+    background: #3be4da;
+    box-shadow: 0 7px 0 var(--dark-shadow-brutal-strong);
+  }
+  html[data-theme="dark"] .project-show-more:active {
+    box-shadow: 0 2px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .project-hidden-count {
+    color: var(--muted);
+  }
+
+  /* -------------------------------------------------------------------------
+     Project Details Modal
+  ------------------------------------------------------------------------- */
+  html[data-theme="dark"] .project-modal.is-open {
+    background: rgba(5, 7, 10, 0.78);
+  }
+  html[data-theme="dark"] .modal-panel {
+    border-color: var(--dark-border-strong);
+    background: var(--paper);
+    box-shadow: 6px 6px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .modal-close {
+    border-color: var(--dark-border-strong);
+    background: var(--dark-surface-elevated);
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .modal-close:hover {
+    border-color: var(--teal);
+    background: var(--teal-pale);
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .modal-image {
+    background: radial-gradient(circle at 50% 45%, #232830 0%, var(--dark-surface-media) 100%);
+    border: 1.5px solid var(--dark-border-strong);
+    filter: brightness(0.92) contrast(1.04);
+  }
+  html[data-theme="dark"] .modal-category-badge {
+    border-color: var(--dark-teal-border);
+    background: var(--teal-pale);
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .modal-heading p {
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .modal-heading h2,
+  html[data-theme="dark"] .modal-details h3 {
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .modal-description,
+  html[data-theme="dark"] .modal-details ul,
+  html[data-theme="dark"] .modal-details ol {
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .modal-tags span,
+  html[data-theme="dark"] .modal-tags .modal-tag {
+    border: 1px solid var(--dark-teal-border);
+    background: var(--teal-pale);
+    color: var(--dark-teal-soft);
+  }
+  html[data-theme="dark"] .arch-layer {
+    border-color: var(--line);
+    background: var(--dark-surface-subtle);
+  }
+  html[data-theme="dark"] .arch-layer-index {
+    border-color: var(--dark-teal-border);
+    background: var(--teal-pale);
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .arch-layer-title {
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .arch-layer-desc {
+    color: var(--dark-text-secondary);
+  }
+
+  /* -------------------------------------------------------------------------
+     Contact Section
+  ------------------------------------------------------------------------- */
+  html[data-theme="dark"] .contact-subtitle {
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .contact-bar {
+    border-color: var(--dark-border-strong);
+    background: var(--paper);
+    box-shadow: 5px 5px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .contact-bar:hover {
+    border-color: var(--teal);
+    box-shadow: 6px 6px 0 var(--dark-shadow-brutal-strong);
+  }
+  html[data-theme="dark"] .email-icon {
+    border: 1px solid var(--dark-teal-border);
+    background: var(--teal-pale);
+  }
+  html[data-theme="dark"] .email-icon svg {
+    stroke: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .email-link:hover .email-icon {
+    background: var(--teal);
+  }
+  html[data-theme="dark"] .email-link:hover .email-icon svg {
+    stroke: var(--dark-text-on-accent);
+  }
+  html[data-theme="dark"] .email-address {
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .email-link:hover .email-address {
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .copy-email-button {
+    border-color: var(--dark-teal-border);
+    background: var(--teal-pale);
+    color: var(--dark-teal-bright);
+    box-shadow: 0 5px 12px -8px rgba(0, 0, 0, 0.7);
+  }
+  html[data-theme="dark"] .copy-email-button:hover {
+    border-color: var(--teal);
+    background: var(--dark-teal-tint-strong);
+    box-shadow: 3px 3px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .copy-email-button[data-copy-state="success"] {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: var(--dark-text-on-accent);
+  }
+  html[data-theme="dark"] .copy-feedback {
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .copy-spark-dash {
+    background: var(--ink);
+  }
+  html[data-theme="dark"] .contact-social {
+    border-color: var(--dark-divider);
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .contact-social::before {
+    background: var(--teal-pale);
+  }
+  html[data-theme="dark"] .contact-social svg {
+    fill: var(--ink);
+  }
+  html[data-theme="dark"] .contact-social:hover {
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .contact-social:hover svg {
+    fill: var(--dark-teal-bright);
+  }
+
+  /* -------------------------------------------------------------------------
+     Back-to-Top & Footer
+  ------------------------------------------------------------------------- */
+  html[data-theme="dark"] .back-to-top-ring {
+    background: conic-gradient(var(--teal) var(--progress-value, 0deg), rgba(255, 255, 255, 0.14) 0deg);
+    box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.75);
+  }
+  html[data-theme="dark"] .back-to-top-core {
+    border-color: var(--dark-border-strong);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .back-to-top:hover .back-to-top-core {
+    border-color: var(--teal);
+    background: var(--dark-surface-elevated);
+    color: var(--dark-teal-bright);
+  }
+
+  html[data-theme="dark"] .site-footer {
+    border-top-color: var(--dark-divider);
+    background: var(--dark-surface-subtle);
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .footer-credit {
+    color: var(--muted);
+  }
+  html[data-theme="dark"] .site-footer a:hover {
+    color: var(--dark-teal-bright);
+  }
+
+  /* -------------------------------------------------------------------------
+     Form Controls (future-proof dark theming for any inputs/textareas/selects)
+  ------------------------------------------------------------------------- */
+  html[data-theme="dark"] input,
+  html[data-theme="dark"] textarea,
+  html[data-theme="dark"] select {
+    border-color: var(--line);
+    background: var(--dark-surface-elevated);
+    color: var(--ink);
+  }
+  html[data-theme="dark"] input::placeholder,
+  html[data-theme="dark"] textarea::placeholder {
+    color: var(--muted);
+  }
+  html[data-theme="dark"] input:focus-visible,
+  html[data-theme="dark"] textarea:focus-visible,
+  html[data-theme="dark"] select:focus-visible {
+    border-color: var(--teal);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile-Specific Dark Mode Overrides (unlayered to match responsive.css)
+   --------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  html[data-theme="dark"] .site-header {
+    background: transparent;
+  }
+  html[data-theme="dark"] .site-header.is-scrolled {
+    background: rgba(17, 19, 21, 0.96);
+  }
+  html[data-theme="dark"] .nav-controls .language-toggle {
+    border-inline-start-color: var(--dark-divider);
+    color: var(--dark-teal-bright);
+  }
+  html[data-theme="dark"] .site-nav > .menu-toggle {
+    border-color: var(--dark-border-strong);
+    background: var(--dark-surface-elevated);
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .site-nav > .menu-toggle:active {
+    box-shadow: 1px 1px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .mobile-menu-overlay {
+    background: rgba(0, 0, 0, 0.74);
+  }
+  html[data-theme="dark"] .mobile-menu {
+    background: var(--dark-surface-subtle);
+    border-bottom-color: var(--dark-border-strong);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72);
+  }
+  html[data-theme="dark"] .mobile-menu-header {
+    border-bottom-color: var(--dark-divider);
+  }
+  html[data-theme="dark"] .mobile-menu-links a {
+    color: var(--dark-text-secondary);
+  }
+  html[data-theme="dark"] .mobile-menu-links a:hover {
+    color: var(--ink);
+  }
+  html[data-theme="dark"] .mobile-menu-links a[aria-current="page"] {
+    border-color: var(--dark-text-on-accent);
+    background: #24d9ce;
+    color: var(--dark-text-on-accent);
+    box-shadow: 4px 4px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .drawer-language {
+    border-top-color: var(--dark-divider);
+  }
+  html[data-theme="dark"] .drawer-language button {
+    border: 2px solid var(--dark-border-strong);
+    background: var(--dark-surface-elevated);
+    color: var(--ink);
+    box-shadow: 4px 4px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .drawer-language button:active {
+    box-shadow: 2px 2px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .contact-social,
+  html[data-theme="dark"] .contact-social + .contact-social {
+    border-color: var(--dark-divider);
+  }
+  html[data-theme="dark"] .experience-technologies {
+    border-top-color: var(--dark-divider);
+  }
+  html[data-theme="dark"] .experience-card {
+    box-shadow: 2.5px 2.5px 0 #090b0d, 6px 6px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .about-card {
+    box-shadow: 2.5px 2.5px 0 #090b0d, 6px 6px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .about-info-card {
+    box-shadow: 3px 3px 0 var(--dark-shadow-brutal);
+  }
+  html[data-theme="dark"] .project-filters .project-filter.is-selected {
+    border-color: var(--teal);
+    background: var(--dark-teal-tint-strong);
+    color: var(--dark-teal-soft);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   View Transitions API — Telegram-Style Expanding Circular Reveal & Icon Morph
+   --------------------------------------------------------------------------- */
+::view-transition-group(root) {
+  animation-duration: 520ms;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+  clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+  animation: theme-circle-reveal 520ms cubic-bezier(0.25, 0.9, 0.3, 1) both;
+}
+@keyframes theme-circle-reveal {
+  from {
+    clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+html.theme-vt-active [data-theme-vt-icon="true"] {
+  view-transition-name: theme-toggle-icon;
+}
+::view-transition-group(theme-toggle-icon) {
+  z-index: 10000;
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.25, 0.9, 0.3, 1);
+}
+::view-transition-old(theme-toggle-icon),
+::view-transition-new(theme-toggle-icon) {
+  mix-blend-mode: normal;
+}
+::view-transition-old(theme-toggle-icon) {
+  animation: theme-icon-vt-out 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+::view-transition-new(theme-toggle-icon) {
+  animation: theme-icon-vt-in 500ms cubic-bezier(0.34, 1.35, 0.64, 1) both;
+}
+@keyframes theme-icon-vt-out {
+  from {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.45);
+  }
+}
+@keyframes theme-icon-vt-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transitioning *,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

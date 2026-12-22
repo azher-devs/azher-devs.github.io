@@ -228,12 +228,19 @@
           });
         },
         {
-          rootMargin: "0px 0px -10% 0px",
-          threshold: 0.12,
+          rootMargin: "0px 0px -2% 0px",
+          threshold: 0.01,
         }
       );
 
-      revealElements.forEach((element) => revealObserver.observe(element));
+      const viewportRevealEdge = window.innerHeight * 1.05;
+      revealElements.forEach((element) => {
+        if (element.getBoundingClientRect().top < viewportRevealEdge) {
+          show(element);
+        } else {
+          revealObserver.observe(element);
+        }
+      });
     }
 
     document.documentElement.classList.add("reveal-ready");
@@ -299,7 +306,7 @@
     });
 
     backToTopButton?.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
     });
 
     document.addEventListener("keydown", (event) => {
@@ -348,6 +355,7 @@
     unlockBackgroundScroll,
     restoreLastFocus,
     updateScrollProgress,
+    setActiveMenuLink,
     syncCopyEmailTranslation,
   };
 })();
